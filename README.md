@@ -8,12 +8,12 @@ Marketplace de plugin pro **Claude Cowork / Claude Code**. Instala a habilidade 
 
 ### Claude Cowork (app desktop)
 1. Configuracoes -> Plugins -> **Adicionar marketplace**.
-2. Fonte **GitHub** -> informe: `NetoNetoArreche/carrossel-pro-marketplace`
+2. Fonte **GitHub** -> informe: `felipemazetti/carrossel-markplace-pro`
 3. Instale o plugin **carrossel-pro** no catalogo.
 
 ### Claude Code (terminal)
 ```bash
-/plugin marketplace add NetoNetoArreche/carrossel-pro-marketplace
+/plugin marketplace add felipemazetti/carrossel-markplace-pro
 /plugin install carrossel-pro@carrossel-pro-marketplace
 ```
 
