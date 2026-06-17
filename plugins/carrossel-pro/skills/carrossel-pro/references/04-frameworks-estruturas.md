@@ -57,7 +57,18 @@ Escolha 1 conforme o tipo:
 
 ## 3. Estruturas de slides (modelos)
 
-Cada item indica o `tipo` de slide do motor (capa, passo, insight, lista, stat, cta).
+Cada item indica o `tipo` de slide (capa, passo, insight, lista, stat, cta) — e os tipos
+**elaborados** (`checklist`, `comparacao`, `citacao`, `numeros`), que existem pra deixar o deck
+mais rico. Detalhes do JSON em `05-template-html.md`.
+
+**Regra anti-mesmice (importante):** um carrossel que é só `capa → passo → passo → lista → cta`
+fica básico. Varie a forma a cada 2–3 slides. Sugestões de onde encaixar os tipos elaborados:
+- `comparacao` → sempre que houver "jeito errado / jeito certo", antes/depois, "eles vs você".
+- `checklist` → resumos e "boas práticas" (em vez de mais uma `lista` com seta).
+- `numeros` → provas/resultados com 2–4 métricas (mais forte que um `stat` solto).
+- `citacao` → prova social/depoimento (mais humano que um `insight`).
+- Intercale 1 `breather` (fundo claro) no meio pra dar ritmo, e use destaque `marca`/`circ` na
+  capa e no CTA pra criar foco.
 
 ### Educativo / método (10 slides)
 1. `capa` — promessa + número (ex.: "5 passos...")

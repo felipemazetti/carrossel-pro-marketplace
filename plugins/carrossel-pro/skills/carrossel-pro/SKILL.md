@@ -92,6 +92,9 @@ Você NÃO depende de scripts pra renderizar: a entrega é o **Carousel Studio**
 1. Monte o `slides.json` (formato do editor — ver `references/05-template-html.md`):
    - Topo: `{ "kit", "formato" ("4:5"|"1:1"|"9:16"), "paleta": {bg,fg,muted,accent,surface,cream}, "handle", "slides": [...] }`
    - Slides por `tipo`: `capa` {kicker, titulo, sub, ghost?}, `passo` {titulo, corpo, ghost?, breather?}, `insight` {texto, fonte?}, `lista` {titulo, itens[]}, `stat` {numero, rotulo, corpo}, `cta` {titulo, acao, sub}.
+   - Tipos **elaborados** (use pra não cair no "tudo igual"): `checklist` {titulo, itens[]} (✓), `comparacao` {titulo?, esqTitulo, esqItens[], dirTitulo, dirItens[]} (duas colunas ✗ vs ✓), `citacao` {texto, autor, papel, avatar?} (depoimento), `numeros` {titulo?, itens:[{numero,rotulo}]} (grid de stats). Detalhes em `references/05-template-html.md`.
+   - **Destaque de palavra:** em qualquer slide use `hlT`/`hlS` (índices) + `hlStyle` (`marca`|`sub`|`circ`|`box`|`cor`). Realce 1–2 palavras na capa e no CTA. **Fundo:** `bgGrad` {c1,c2,ang} e `grain` (0–40) dão profundidade no lugar de cor chapada.
+   - **Anti-mesmice:** varie a forma a cada 2–3 slides; prefira `comparacao`/`checklist`/`numeros`/`citacao` aos equivalentes simples quando o conteúdo pedir; intercale 1 `breather` no meio.
 
 2. Pegue o editor embutido `assets/carousel-studio.html` e **injete** o `slides.json` dentro do bloco vazio `<script id="deck-data" type="application/json"></script>`. Salve na pasta de saída do usuário como `carrossel-editor.html`. Exemplo (Python):
    ```python

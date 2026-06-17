@@ -20,11 +20,53 @@ Você monta um `slides.json` e **injeta** no editor (não há motor de build).
 - `capa`: { "tipo":"capa", "kicker":"GUIA", "titulo":"...", "sub":"...", "ghost":"01" }
 - `passo`: { "tipo":"passo", "titulo":"...", "corpo":"...", "ghost":"01", "breather": true }
 - `insight`: { "tipo":"insight", "texto":"frase forte", "fonte":"atribuição" }
-- `lista`: { "tipo":"lista", "titulo":"...", "itens":["a","b","c"] }
+- `lista`: { "tipo":"lista", "titulo":"...", "itens":["a","b","c"] }  (marcador →)
 - `stat`: { "tipo":"stat", "numero":"90min", "rotulo":"...", "corpo":"..." }
 - `cta`: { "tipo":"cta", "titulo":"...", "acao":"botão", "sub":"..." }
 
+### Tipos elaborados (use pra fugir do "tudo igual")
+- `checklist`: lista com ✓ (em vez de seta). Ideal pra "boas práticas", "o que você ganha".
+  ```json
+  { "tipo":"checklist", "titulo":"Faça assim", "itens":["a","b","c"] }
+  ```
+- `comparacao`: duas colunas lado a lado — esquerda com ✗ (o errado), direita em acento com ✓ (o certo). Ideal pra "jeito errado / jeito certo", antes/depois, "nós vs eles".
+  ```json
+  { "tipo":"comparacao", "titulo":"Opcional",
+    "esqTitulo":"Sem método", "esqItens":["improviso","retrabalho"],
+    "dirTitulo":"Com método", "dirItens":["processo","previsível"] }
+  ```
+- `citacao`: depoimento/aspas grandes com avatar, nome e cargo. Ideal pra prova social.
+  ```json
+  { "tipo":"citacao", "texto":"Mudou meu fluxo por completo.",
+    "autor":"Ana Souza", "papel":"Head de Growth", "avatar":"(opcional)" }
+  ```
+- `numeros`: grid de 2–4 mini-stats (número grande + rótulo). Ideal pra resultados/provas.
+  ```json
+  { "tipo":"numeros", "titulo":"Em 90 dias",
+    "itens":[{"numero":"3x","rotulo":"mais rápido"},{"numero":"+40%","rotulo":"de conversão"}] }
+  ```
+
 (`ghost` e `breather` são opcionais. `ghost` liga o número gigante de fundo.)
+
+## Destaque de palavra (estilo)
+Em qualquer slide, marque palavras pra realçar (`hlT` = texto principal, `hlS` = secundário, índices das palavras) e escolha o ESTILO em `hlStyle`:
+- `"cor"` (default): pinta na cor de acento.
+- `"marca"`: marca-texto (faixa atrás da palavra).
+- `"sub"`: sublinhado de acento.
+- `"circ"`: círculo à volta da palavra.
+- `"box"`: caixa/contorno.
+```json
+{ "tipo":"capa", "titulo":"O segredo está no processo",
+  "hlT":[3], "hlStyle":"marca" }
+```
+Use marca-texto/círculo na capa e no CTA pra criar foco — é o que separa um carrossel "caprichado" de um básico. Não realce mais de 1–2 palavras por slide.
+
+## Fundo: cor, gradiente, grão e padrão (por slide)
+- `bgColor`: cor sólida do slide.
+- `bgGrad`: gradiente — `{ "c1":"#0A0A0A", "c2":"#BE4D2E", "ang":160 }`.
+- `grain`: 0–40 — textura/grão sutil sobre o fundo (dá acabamento premium). Ex.: `"grain": 12`.
+- `pattern`: `"pontos" | "grade" | "diagonais"`.
+Combine gradiente + grão na capa pra um fundo com profundidade em vez de cor chapada.
 
 ## Injeção (a entrega)
 ```python
